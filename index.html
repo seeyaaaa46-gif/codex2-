@@ -7,11 +7,13 @@
   <style>
     :root {
       --bg: #fff9f5;
-      --surface: rgba(255, 255, 255, 0.84);
+      --surface: rgba(255, 255, 255, 0.82);
       --surface-strong: #ffffff;
       --text: #2d2623;
       --muted: #6f625c;
       --accent: #dd7f66;
+      --accent-soft: #f6c6b5;
+      --mint: #d8ebe5;
       --line: rgba(45, 38, 35, 0.08);
       --shadow: 0 20px 48px rgba(120, 83, 62, 0.12);
       --radius-xl: 32px;
@@ -150,19 +152,10 @@
       font-size: clamp(2.6rem, 7vw, 5.2rem);
     }
 
-    .hero-copy p,
-    .section-head p,
-    .slide-copy p,
-    .feature-card p,
-    .info-box span,
-    .cta p,
-    .text-list li {
-      color: var(--muted);
-    }
-
     .hero-copy p {
       margin: 18px 0 0;
-      max-width: 620px;
+      max-width: 580px;
+      color: var(--muted);
       font-size: 1.06rem;
     }
 
@@ -293,12 +286,11 @@
 
     .section-head p {
       margin: 0;
-      max-width: 580px;
+      max-width: 520px;
+      color: var(--muted);
     }
 
-    .carousel-wrap,
-    .details-card,
-    .cta {
+    .carousel-wrap {
       padding: 26px;
       border-radius: var(--radius-xl);
       background: var(--surface);
@@ -318,13 +310,15 @@
     }
 
     .carousel {
-      display: grid;
-      grid-auto-flow: column;
-      grid-auto-columns: minmax(300px, 1fr);
-      gap: 18px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      scroll-snap-type: x mandatory;
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius-lg);
+    }
+
+    .carousel-track {
+      display: flex;
+      transition: transform 0.45s ease;
+      will-change: transform;
     }
 
     .carousel::-webkit-scrollbar {
@@ -337,14 +331,75 @@
     }
 
     .slide {
-      scroll-snap-align: start;
+      min-width: 100%;
+      flex: 0 0 100%;
       display: grid;
       grid-template-columns: 1.1fr 0.9fr;
       min-height: 460px;
-      border-radius: var(--radius-lg);
       overflow: hidden;
       background: var(--surface-strong);
       border: 1px solid var(--line);
+    }
+
+    .carousel-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    .carousel-buttons {
+      display: flex;
+      gap: 10px;
+    }
+
+    .carousel-button {
+      width: 48px;
+      height: 48px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 1.2rem;
+      font-weight: 800;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .carousel-button:hover {
+      transform: translateY(-2px);
+      background: #fff5ef;
+    }
+
+    .carousel-dots {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .carousel-dot {
+      width: 11px;
+      height: 11px;
+      padding: 0;
+      border: 0;
+      border-radius: 999px;
+      background: rgba(221, 127, 102, 0.28);
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .carousel-dot.active {
+      background: var(--accent);
+      transform: scale(1.2);
+    }
+
+    .carousel-status {
+      color: var(--muted);
+      font-size: 0.95rem;
+      font-weight: 700;
     }
 
     .slide-media {
@@ -394,6 +449,7 @@
 
     .slide-copy p {
       margin: 0;
+      color: var(--muted);
     }
 
     .slide-points {
@@ -421,8 +477,7 @@
       font-size: 0.92rem;
     }
 
-    .feature-grid,
-    .details-grid {
+    .feature-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 16px;
@@ -430,7 +485,7 @@
 
     .feature-card,
     .story-card,
-    .details-card {
+    .cta {
       background: var(--surface);
       border: 1px solid var(--line);
       box-shadow: var(--shadow);
@@ -450,21 +505,8 @@
 
     .feature-card p {
       margin: 0;
+      color: var(--muted);
       font-size: 0.96rem;
-    }
-
-    .details-card h3 {
-      margin-bottom: 12px;
-      font-size: 1.2rem;
-    }
-
-    .text-list {
-      margin: 0;
-      padding-left: 18px;
-    }
-
-    .text-list li + li {
-      margin-top: 8px;
     }
 
     .story-grid {
@@ -522,6 +564,7 @@
 
     .cta p {
       margin: 12px 0 0;
+      color: var(--muted);
       max-width: 680px;
     }
 
@@ -536,8 +579,7 @@
       .story-grid,
       .cta-grid,
       .slide,
-      .feature-grid,
-      .details-grid {
+      .feature-grid {
         grid-template-columns: 1fr;
       }
 
@@ -566,20 +608,18 @@
       }
 
       .hero-bullets,
-      .feature-grid,
-      .details-grid {
+      .feature-grid {
         grid-template-columns: 1fr;
       }
 
       .carousel-wrap,
       .story-card.copy,
-      .cta,
-      .details-card {
+      .cta {
         padding: 22px;
       }
 
       .carousel {
-        grid-auto-columns: 92%;
+        border-radius: 20px;
       }
 
       .slide-copy {
@@ -610,7 +650,6 @@
       <nav class="nav" aria-label="主导航">
         <a href="#carousel">轮播卖点</a>
         <a href="#features">核心优势</a>
-        <a href="#details">更多信息</a>
         <a href="#story">上身展示</a>
       </nav>
     </div>
@@ -622,24 +661,23 @@
         <div class="hero-copy">
           <span class="eyebrow">为会翻身、会站立、会迈步的宝宝设计</span>
           <h1>分腿睡袋<br>一边保暖<br>一边自由活动</h1>
-          <p>这一版在原有视觉基础上补充了更多文字信息，让页面不只是“看起来好看”，也能更完整地讲清楚产品价值。用户能更快知道它适合什么阶段、解决什么问题，以及为什么分腿版型比普通睡袋更贴近日常使用场景。</p>
-          <p>对家长来说，真正重要的不只是保暖本身，而是宝宝夜里睡得安稳、早上起床更自然、护理和穿脱也不再手忙脚乱。分腿睡袋的卖点，正是把这些真实体验整理成一件更顺手的睡眠单品。</p>
+          <p>这次把页面信息做得更聚焦了。首屏先讲清楚“分腿睡袋为什么值得买”，下面再用三张轮播卡片分别展示自由迈步、整夜保暖、穿脱方便三个重点卖点。</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#carousel">先看轮播图</a>
-            <a class="btn btn-secondary" href="#details">看更多说明</a>
+            <a class="btn btn-secondary" href="#features">看核心优势</a>
           </div>
           <div class="hero-bullets">
             <div class="bullet">
               <strong>卖点更聚焦</strong>
-              <span>每一张图聚焦一个核心卖点，理解成本更低。</span>
+              <span>一张图只讲一个重点，更容易理解。</span>
             </div>
             <div class="bullet">
-              <strong>信息更完整</strong>
-              <span>加入适用阶段、使用场景和选购提醒。</span>
+              <strong>画面更直接</strong>
+              <span>突出宝宝上身状态和分腿轮廓。</span>
             </div>
             <div class="bullet">
-              <strong>更接近转化页</strong>
-              <span>不仅展示产品，也说明为什么值得买。</span>
+              <strong>文案更简洁</strong>
+              <span>减少大段说明，先抓住转化点。</span>
             </div>
           </div>
         </div>
@@ -659,66 +697,80 @@
       <div class="shell">
         <div class="section-head">
           <h2>三张轮播图<br>分别讲清三个卖点</h2>
-          <p>轮播区仍然是这页的主视觉重点，但这次把每个卖点的解释补得更扎实了。这样不管你后续是用来做详情页、广告主图，还是品牌页首屏，信息都会更够用。</p>
+          <p>页面现在改成更清晰的轮播式展示。每张图只保留一个标题、一个副标题和几个重点信息，方便直接做宣传图思路。</p>
         </div>
 
         <div class="carousel-wrap">
           <div class="carousel-tip">
             <span>左右滑动查看 3 张轮播卡片</span>
-            <span>适合详情页首屏、广告轮播或社媒主图</span>
+            <span>适合做详情页首屏、广告轮播或社媒主图</span>
           </div>
 
-          <div class="carousel">
-            <article class="slide">
-              <div class="slide-media walk">
-                <img src="./1.05.jpg" alt="自由迈步卖点图">
-              </div>
-              <div class="slide-copy">
-                <span class="slide-index">01</span>
-                <div class="slide-tag">自由迈步</div>
-                <h3>自由迈步，不束缚每一步探索</h3>
-                <p>分腿设计让宝宝在醒来后也能自然站立、迈步和活动，不需要先把整件睡袋脱掉再移动。对已经开始扶站、爱翻身、想自己走几步的宝宝来说，这种差别会非常直观。</p>
-                <div class="slide-points">
-                  <div class="slide-point">重点一：腿部分区更利落，站立时不容易绊脚。</div>
-                  <div class="slide-point">重点二：适合会站立、爱翻身、学步期宝宝。</div>
-                  <div class="slide-point">重点三：从睡眠到起床活动的过渡更自然。</div>
+          <div class="carousel" aria-label="产品轮播图">
+            <div class="carousel-track" id="carouselTrack">
+              <article class="slide">
+                <div class="slide-media walk">
+                  <img src="./1.05.jpg" alt="自由迈步卖点图">
                 </div>
-              </div>
-            </article>
+                <div class="slide-copy">
+                  <span class="slide-index">01</span>
+                  <div class="slide-tag">自由迈步</div>
+                  <h3>自由迈步，不束缚每一步探索</h3>
+                  <p>分腿设计给宝宝更自然的活动空间，睡醒后也能轻松站立、迈步和活动，减少传统一体式睡袋带来的拖拽感。</p>
+                  <div class="slide-points">
+                    <div class="slide-point">重点一：腿部分区更利落，站立时不容易绊脚。</div>
+                    <div class="slide-point">重点二：适合会站立、爱翻身、学步期宝宝。</div>
+                    <div class="slide-point">重点三：画面突出“活动自由感”，卖点最直观。</div>
+                  </div>
+                </div>
+              </article>
 
-            <article class="slide">
-              <div class="slide-media warm">
-                <img src="./5.jpg" alt="整夜保暖卖点图">
-              </div>
-              <div class="slide-copy">
-                <span class="slide-index">02</span>
-                <div class="slide-tag">整夜保暖</div>
-                <h3>整夜包裹更安心，睡着不容易踢被</h3>
-                <p>睡袋保留了宝宝夜间需要的包裹感，让家长不必反复担心踢被着凉的问题。它强调的是稳定保暖，而不是厚重压身感，所以更适合作为睡眠中的持续穿着方案。</p>
-                <div class="slide-points">
-                  <div class="slide-point">重点一：强调“整夜保暖”，而不是单纯厚。</div>
-                  <div class="slide-point">重点二：适合空调房和室温较稳定的睡眠环境。</div>
-                  <div class="slide-point">重点三：可搭配不同厚薄内搭，灵活适配季节。</div>
+              <article class="slide">
+                <div class="slide-media warm">
+                  <img src="./5.jpg" alt="整夜保暖卖点图">
                 </div>
-              </div>
-            </article>
+                <div class="slide-copy">
+                  <span class="slide-index">02</span>
+                  <div class="slide-tag">整夜保暖</div>
+                  <h3>整夜包裹更安心，睡着不容易踢被</h3>
+                  <p>睡袋保留了宝宝需要的包裹感，把保暖留在夜里，把活动自由留给醒来之后，让家长对夜间温度更放心。</p>
+                  <div class="slide-points">
+                    <div class="slide-point">重点一：强调“睡得暖”，不是厚重压身感。</div>
+                    <div class="slide-point">重点二：适合空调房、室温稳定的居家睡眠场景。</div>
+                    <div class="slide-point">重点三：适合搭配“内搭穿好再入睡袋”的使用提醒。</div>
+                  </div>
+                </div>
+              </article>
 
-            <article class="slide">
-              <div class="slide-media easy">
-                <img src="./1.05.jpg" alt="穿脱方便卖点图">
-              </div>
-              <div class="slide-copy">
-                <span class="slide-index">03</span>
-                <div class="slide-tag">穿脱方便</div>
-                <h3>穿脱更省心，夜间护理不手忙脚乱</h3>
-                <p>分腿结构加上前中开合设计，让宝宝穿上、抱起、放下、换穿时都更顺手。相比完全包住下摆的一体式睡袋，它在真实使用时会显得更方便，也更符合忙碌家庭的护理节奏。</p>
-                <div class="slide-points">
-                  <div class="slide-point">重点一：减少大幅翻动宝宝的穿脱动作。</div>
-                  <div class="slide-point">重点二：夜间护理时更容易保持安抚感和节奏感。</div>
-                  <div class="slide-point">重点三：适合加入拉链、按扣等细节说明。</div>
+              <article class="slide">
+                <div class="slide-media easy">
+                  <img src="./1.05.jpg" alt="穿脱方便卖点图">
                 </div>
-              </div>
-            </article>
+                <div class="slide-copy">
+                  <span class="slide-index">03</span>
+                  <div class="slide-tag">穿脱方便</div>
+                  <h3>穿脱更省心，夜间护理不手忙脚乱</h3>
+                  <p>分腿结构加上前中开合设计，让抱起、放下、换穿和夜间护理都更顺手。比起完全裹住下摆的版型，日常节奏更轻松。</p>
+                  <div class="slide-points">
+                    <div class="slide-point">重点一：减少大幅翻动宝宝的穿脱动作。</div>
+                    <div class="slide-point">重点二：起夜护理时更容易保持节奏和安抚感。</div>
+                    <div class="slide-point">重点三：这张图适合放细节标注或拉链说明。</div>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+          <div class="carousel-controls">
+            <div class="carousel-buttons">
+              <button class="carousel-button" type="button" id="prevSlide" aria-label="上一张">&#8592;</button>
+              <button class="carousel-button" type="button" id="nextSlide" aria-label="下一张">&#8594;</button>
+            </div>
+            <div class="carousel-dots" aria-label="轮播分页">
+              <button class="carousel-dot active" type="button" data-slide="0" aria-label="第 1 张"></button>
+              <button class="carousel-dot" type="button" data-slide="1" aria-label="第 2 张"></button>
+              <button class="carousel-dot" type="button" data-slide="2" aria-label="第 3 张"></button>
+            </div>
+            <div class="carousel-status" id="carouselStatus">01 / 03</div>
           </div>
         </div>
       </div>
@@ -727,70 +779,26 @@
     <section class="section" id="features">
       <div class="shell">
         <div class="section-head">
-          <h2>页面重点继续收拢<br>但信息比上一版更足</h2>
-          <p>这部分保留成简洁优势说明，但每一条都更偏“用户为什么会在意”，而不是只停留在表面描述。</p>
+          <h2>页面重点继续收拢<br>让用户更快看懂产品</h2>
+          <p>下面这部分保留成简洁版优势说明，不再堆太多文字，方便你后面继续做成交导向的优化。</p>
         </div>
 
         <div class="feature-grid">
           <article class="feature-card">
-            <strong>分腿轮廓更清晰</strong>
-            <p>用户看完整页后，能明确理解这不是普通睡袋，而是针对活动期宝宝设计的进阶版型。</p>
+            <strong>分腿轮廓清晰</strong>
+            <p>页面所有核心视觉都围绕“腿部分区”展开，避免用户看完还分不清和普通睡袋的差别。</p>
           </article>
           <article class="feature-card">
-            <strong>场景表达更具体</strong>
-            <p>卖点从起床、睡眠、护理三个场景切入，更接近真实购买决策，而不是抽象介绍。</p>
+            <strong>场景表达更明确</strong>
+            <p>卖点从“自由迈步、整夜保暖、穿脱方便”三个具体场景切入，更接近真实购买理由。</p>
           </article>
           <article class="feature-card">
-            <strong>内容更适合详情页</strong>
-            <p>现在的文案已经能承接图片展示，不需要完全依赖视觉，也能独立把产品逻辑讲明白。</p>
+            <strong>轮播结构可复用</strong>
+            <p>这一版可以直接继续扩展成详情页模块、主图组或广告落地页，不需要重新拆逻辑。</p>
           </article>
           <article class="feature-card">
-            <strong>后续扩展更方便</strong>
-            <p>如果后面要继续加面料说明、尺码建议、厚度说明，这一版结构也比较容易继续往下扩。</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="details">
-      <div class="shell">
-        <div class="section-head">
-          <h2>补充一些更实用的文字信息<br>让页面不只是“有图”</h2>
-          <p>这一段专门用来补足用户浏览时常见的问题，比如适合什么宝宝、怎么搭配穿、家长最关心的使用体验是什么。</p>
-        </div>
-
-        <div class="details-grid">
-          <article class="details-card">
-            <h3>适合什么阶段</h3>
-            <ul class="text-list">
-              <li>适合已经会翻身、会站立，或者正处于学步期的宝宝。</li>
-              <li>如果宝宝夜里活动比较多，分腿版型通常会比传统一体式更自然。</li>
-              <li>对早上醒来就喜欢站起来、扶着走两步的宝宝尤其友好。</li>
-            </ul>
-          </article>
-          <article class="details-card">
-            <h3>家长最在意的体验</h3>
-            <ul class="text-list">
-              <li>睡袋不容易被踢开，夜里保暖更稳定。</li>
-              <li>起床后不用马上脱掉，也能短时间自然活动。</li>
-              <li>穿脱和护理更省步骤，尤其适合忙碌的夜间节奏。</li>
-            </ul>
-          </article>
-          <article class="details-card">
-            <h3>怎么搭配更合理</h3>
-            <ul class="text-list">
-              <li>建议根据室温搭配不同厚度的内搭，而不是只看睡袋本身。</li>
-              <li>内搭穿好再进入睡袋，会更接近实际家庭使用方式。</li>
-              <li>页面里也可以继续补充“室温-穿搭建议”来提升购买信心。</li>
-            </ul>
-          </article>
-          <article class="details-card">
-            <h3>为什么值得解释清楚</h3>
-            <ul class="text-list">
-              <li>很多用户第一次看到分腿睡袋时，不一定立刻懂它和普通睡袋的差别。</li>
-              <li>只放图不够，最好配上“活动更自然”“护理更方便”这类明确解释。</li>
-              <li>信息补全后，页面更像完整商品页，而不是只有氛围感的展示页。</li>
-            </ul>
+            <strong>文案更适合转化</strong>
+            <p>先讲好处，再讲解释，信息顺序更符合用户快速浏览时的阅读习惯。</p>
           </article>
         </div>
       </div>
@@ -806,14 +814,14 @@
             <span class="eyebrow">上身展示</span>
             <h2 style="margin-top:16px;">看上去软糯包裹<br>动起来依然利落</h2>
           </div>
-          <p>这部分现在也补了一层解释：分腿睡袋的核心价值，不只是“造型不同”，而是它把宝宝从睡眠到起床的连续体验考虑进去了。宝宝夜里保持包裹感，醒来之后又不至于因为下摆过长而动作受限，这才是它真正打动家长的地方。</p>
+          <p>如果后面你还要继续做电商详情页，这一块可以继续扩展成“面料说明、拉链细节、尺码建议、室温搭配建议”等模块。当前这一版先把信息梳理清楚，方便直接预览和继续迭代。</p>
           <div class="info-box">
-            <strong>关于素材使用</strong>
-            <span>当前版本仍然优先使用你本地已有的两张图片，目的是先把页面信息和结构梳理清楚，避免过早依赖外链素材带来的授权或稳定性问题。</span>
+            <strong>关于网络图片</strong>
+            <span>这次我先把页面结构和信息层级理顺了，轮播素材仍然优先用了你本地已有图片，避免外链图片不稳定或授权不明确的问题。</span>
           </div>
           <div class="info-box">
-            <strong>后面还能继续补什么</strong>
-            <span>如果你后续拿到更多角度的上身图、细节图或场景图，我可以继续把页面升级成更像完整商品详情页的版本，包括面料说明、尺码建议、厚度说明和使用提醒。</span>
+            <strong>下一步最值得补的内容</strong>
+            <span>如果你后面补到更多角度的宝宝上身图，我可以直接把第 2、3 张轮播替换成更明确的不同场景图。</span>
           </div>
         </article>
       </div>
@@ -825,8 +833,8 @@
           <div class="cta-grid">
             <div>
               <span class="eyebrow">当前版本</span>
-              <h2 style="margin-top:14px;">这页现在比上一版文字更足<br>但整体仍然保持清爽</h2>
-              <p>我这次主要补的是“说明型文字”，而不是一味加长段落，所以它会更适合真正给用户看。页面现在既能承担宣传展示，也更接近一页可继续扩展的商品介绍页。如果你愿意，下一步我可以继续帮你补“尺码建议区”或者“室温穿搭区”。</p>
+              <h2 style="margin-top:14px;">页面已经比上一版更清晰<br>重点也更集中</h2>
+              <p>现在首屏先讲产品价值，下面直接进入 3 张轮播图，再用简洁模块承接解释，整体浏览路径更顺。如果你愿意，我下一步可以继续把这页改成更像亚马逊主图组或更像品牌官网详情页的风格。</p>
             </div>
             <a class="btn btn-primary" href="#top">回到顶部</a>
           </div>
@@ -836,7 +844,65 @@
   </main>
 
   <footer>
-    <div class="shell">文件已更新为信息更完整的单页 HTML，当前工作目录中的图片和文案都已重新整理。</div>
+    <div class="shell">文件已更新为单页 HTML，路径：`C:\Users\PatPat\Desktop\codex1\index.html`。</div>
   </footer>
+  <script>
+    (function () {
+      const track = document.getElementById('carouselTrack');
+      const slides = Array.from(track.querySelectorAll('.slide'));
+      const dots = Array.from(document.querySelectorAll('.carousel-dot'));
+      const prevButton = document.getElementById('prevSlide');
+      const nextButton = document.getElementById('nextSlide');
+      const status = document.getElementById('carouselStatus');
+      const carousel = document.querySelector('.carousel');
+      let currentIndex = 0;
+      let autoplayId = null;
+
+      function renderSlide(index) {
+        currentIndex = (index + slides.length) % slides.length;
+        track.style.transform = `translateX(-${currentIndex * 100}%)`;
+        dots.forEach((dot, dotIndex) => {
+          dot.classList.toggle('active', dotIndex === currentIndex);
+        });
+        status.textContent = `${String(currentIndex + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+      }
+
+      function stopAutoplay() {
+        if (autoplayId) {
+          window.clearInterval(autoplayId);
+        }
+      }
+
+      function startAutoplay() {
+        stopAutoplay();
+        autoplayId = window.setInterval(function () {
+          renderSlide(currentIndex + 1);
+        }, 4500);
+      }
+
+      prevButton.addEventListener('click', function () {
+        renderSlide(currentIndex - 1);
+        startAutoplay();
+      });
+
+      nextButton.addEventListener('click', function () {
+        renderSlide(currentIndex + 1);
+        startAutoplay();
+      });
+
+      dots.forEach((dot) => {
+        dot.addEventListener('click', function () {
+          renderSlide(Number(dot.dataset.slide));
+          startAutoplay();
+        });
+      });
+
+      carousel.addEventListener('mouseenter', stopAutoplay);
+      carousel.addEventListener('mouseleave', startAutoplay);
+
+      renderSlide(0);
+      startAutoplay();
+    })();
+  </script>
 </body>
 </html>
