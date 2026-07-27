@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>分腿睡袋宣传页</title>
+  <style>
+    :root {
+      --bg: #fff9f5;
+      --surface: rgba(255, 255, 255, 0.82);
+      --surface-strong: #ffffff;
+      --text: #2d2623;
+      --muted: #6f625c;
+      --accent: #dd7f66;
+      --accent-soft: #f6c6b5;
+      --mint: #d8ebe5;
+      --line: rgba(45, 38, 35, 0.08);
+      --shadow: 0 20px 48px rgba(120, 83, 62, 0.12);
+      --radius-xl: 32px;
+      --radius-lg: 24px;
+      --radius-md: 18px;
+      --max: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Avenir Next", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(246, 198, 181, 0.45), transparent 28%),
+        radial-gradient(circle at top right, rgba(216, 235, 229, 0.6), transparent 24%),
+        linear-gradient(180deg, #fffaf6 0%, #fff7f1 45%, #fffdfb 100%);
+      line-height: 1.6;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .shell {
+      width: min(calc(100% - 28px), var(--max));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      padding: 22px 0 12px;
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      background: linear-gradient(140deg, #f2b7a5, #d9ede6);
+      position: relative;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    }
+
+    .brand-mark::before,
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      background: rgba(45, 38, 35, 0.82);
+      border-radius: 999px;
+    }
+
+    .brand-mark::before {
+      width: 15px;
+      height: 22px;
+      left: 9px;
+      top: 8px;
+    }
+
+    .brand-mark::after {
+      width: 8px;
+      height: 16px;
+      right: 10px;
+      bottom: 8px;
+    }
+
+    .nav {
+      display: flex;
+      gap: 18px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .nav a:hover {
+      color: var(--text);
+    }
+
+    .hero {
+      padding: 18px 0 30px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.76);
+      border: 1px solid var(--line);
+      color: #9b5f4e;
+      font-size: 0.92rem;
+      font-weight: 700;
+      backdrop-filter: blur(8px);
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+    }
+
+    h1 {
+      margin-top: 18px;
+      font-size: clamp(2.6rem, 7vw, 5.2rem);
+    }
+
+    .hero-copy p {
+      margin: 18px 0 0;
+      max-width: 580px;
+      color: var(--muted);
+      font-size: 1.06rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 28px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      padding: 0 22px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-weight: 800;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #d56f53, #f09b80);
+      color: #fff;
+      box-shadow: 0 14px 28px rgba(213, 111, 83, 0.24);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.72);
+      border-color: var(--line);
+    }
+
+    .hero-bullets {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .bullet {
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.7);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+
+    .bullet strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 1.02rem;
+    }
+
+    .bullet span {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .hero-visual {
+      position: relative;
+      min-height: 620px;
+    }
+
+    .hero-backdrop {
+      position: absolute;
+      inset: 8% 4% 0 8%;
+      border-radius: 38% 62% 48% 52% / 40% 40% 60% 60%;
+      background: linear-gradient(160deg, rgba(255, 228, 218, 0.96), rgba(220, 238, 232, 0.9));
+      filter: blur(6px);
+    }
+
+    .hero-frame {
+      position: absolute;
+      inset: 24px 8% 18px 12%;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      background: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.75);
+    }
+
+    .hero-frame img {
+      height: 100%;
+      object-fit: cover;
+      object-position: center 34%;
+    }
+
+    .hero-note {
+      position: absolute;
+      padding: 12px 16px;
+      border-radius: 18px;
+      background: rgba(255, 253, 250, 0.9);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      font-weight: 700;
+    }
+
+    .hero-note.top {
+      top: 66px;
+      right: 0;
+    }
+
+    .hero-note.bottom {
+      left: 0;
+      bottom: 0;
+    }
+
+    .section {
+      padding: 30px 0;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+    }
+
+    .section-head p {
+      margin: 0;
+      max-width: 520px;
+      color: var(--muted);
+    }
+
+    .carousel-wrap {
+      padding: 26px;
+      border-radius: var(--radius-xl);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+
+    .carousel-tip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 18px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .carousel {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(300px, 1fr);
+      gap: 18px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      scroll-snap-type: x mandatory;
+    }
+
+    .carousel::-webkit-scrollbar {
+      height: 10px;
+    }
+
+    .carousel::-webkit-scrollbar-thumb {
+      background: rgba(221, 127, 102, 0.35);
+      border-radius: 999px;
+    }
+
+    .slide {
+      scroll-snap-align: start;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      min-height: 460px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: var(--surface-strong);
+      border: 1px solid var(--line);
+    }
+
+    .slide-media {
+      position: relative;
+      background: linear-gradient(180deg, #fff8f3, #eef8f4);
+    }
+
+    .slide-media img {
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .slide-media.walk img {
+      object-position: center 26%;
+    }
+
+    .slide-media.warm img {
+      object-position: center 34%;
+    }
+
+    .slide-media.easy img {
+      object-position: center 18%;
+    }
+
+    .slide-copy {
+      padding: 28px;
+      display: grid;
+      align-content: start;
+      gap: 16px;
+    }
+
+    .slide-index {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #d77b61, #9acdc0);
+      color: #fff;
+      font-weight: 800;
+    }
+
+    .slide-copy h3 {
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+    }
+
+    .slide-copy p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .slide-points {
+      display: grid;
+      gap: 10px;
+    }
+
+    .slide-point {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: #fff8f5;
+      border: 1px solid rgba(221, 127, 102, 0.14);
+      font-size: 0.95rem;
+    }
+
+    .slide-tag {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      padding: 9px 12px;
+      border-radius: 999px;
+      background: #fff2ec;
+      color: #a35e4a;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .feature-card,
+    .story-card,
+    .cta {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+
+    .feature-card {
+      padding: 24px 20px;
+      border-radius: 22px;
+    }
+
+    .feature-card strong {
+      display: block;
+      margin-bottom: 10px;
+      font-size: 1.08rem;
+    }
+
+    .feature-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .story-card {
+      border-radius: 26px;
+      overflow: hidden;
+    }
+
+    .story-card.image {
+      min-height: 520px;
+    }
+
+    .story-card.image img {
+      height: 100%;
+      object-fit: cover;
+      object-position: center 28%;
+    }
+
+    .story-card.copy {
+      padding: 30px;
+      display: grid;
+      gap: 18px;
+      align-content: start;
+    }
+
+    .info-box {
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.74);
+      border: 1px solid var(--line);
+    }
+
+    .info-box strong {
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .cta {
+      margin: 18px 0 56px;
+      padding: 30px;
+      border-radius: 28px;
+    }
+
+    .cta-grid {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .cta p {
+      margin: 12px 0 0;
+      color: var(--muted);
+      max-width: 680px;
+    }
+
+    footer {
+      padding: 0 0 30px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 1080px) {
+      .hero-grid,
+      .story-grid,
+      .cta-grid,
+      .slide,
+      .feature-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .feature-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .hero-visual {
+        min-height: 520px;
+        order: -1;
+      }
+
+      .section-head {
+        flex-direction: column;
+        align-items: start;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav {
+        display: none;
+      }
+
+      .shell {
+        width: min(calc(100% - 20px), var(--max));
+      }
+
+      .hero-bullets,
+      .feature-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .carousel-wrap,
+      .story-card.copy,
+      .cta {
+        padding: 22px;
+      }
+
+      .carousel {
+        grid-auto-columns: 92%;
+      }
+
+      .slide-copy {
+        padding: 22px;
+      }
+
+      .hero-frame {
+        inset: 18px 4% 18px 8%;
+      }
+
+      .hero-note {
+        font-size: 0.9rem;
+      }
+
+      .story-card.image {
+        min-height: 420px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>PatPat Split Sleep Bag</span>
+      </a>
+      <nav class="nav" aria-label="主导航">
+        <a href="#carousel">轮播卖点</a>
+        <a href="#features">核心优势</a>
+        <a href="#story">上身展示</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="shell hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">为会翻身、会站立、会迈步的宝宝设计</span>
+          <h1>分腿睡袋<br>一边保暖<br>一边自由活动</h1>
+          <p>这次把页面信息做得更聚焦了。首屏先讲清楚“分腿睡袋为什么值得买”，下面再用三张轮播卡片分别展示自由迈步、整夜保暖、穿脱方便三个重点卖点。</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#carousel">先看轮播图</a>
+            <a class="btn btn-secondary" href="#features">看核心优势</a>
+          </div>
+          <div class="hero-bullets">
+            <div class="bullet">
+              <strong>卖点更聚焦</strong>
+              <span>一张图只讲一个重点，更容易理解。</span>
+            </div>
+            <div class="bullet">
+              <strong>画面更直接</strong>
+              <span>突出宝宝上身状态和分腿轮廓。</span>
+            </div>
+            <div class="bullet">
+              <strong>文案更简洁</strong>
+              <span>减少大段说明，先抓住转化点。</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hero-backdrop"></div>
+          <div class="hero-frame">
+            <img src="./1.05.jpg" alt="宝宝穿着分腿睡袋展示图">
+          </div>
+          <div class="hero-note top">重点一眼看见：分腿版型</div>
+          <div class="hero-note bottom">先能安心睡，再能轻松走</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="carousel">
+      <div class="shell">
+        <div class="section-head">
+          <h2>三张轮播图<br>分别讲清三个卖点</h2>
+          <p>页面现在改成更清晰的轮播式展示。每张图只保留一个标题、一个副标题和几个重点信息，方便直接做宣传图思路。</p>
+        </div>
+
+        <div class="carousel-wrap">
+          <div class="carousel-tip">
+            <span>左右滑动查看 3 张轮播卡片</span>
+            <span>适合做详情页首屏、广告轮播或社媒主图</span>
+          </div>
+
+          <div class="carousel">
+            <article class="slide">
+              <div class="slide-media walk">
+                <img src="./1.05.jpg" alt="自由迈步卖点图">
+              </div>
+              <div class="slide-copy">
+                <span class="slide-index">01</span>
+                <div class="slide-tag">自由迈步</div>
+                <h3>自由迈步，不束缚每一步探索</h3>
+                <p>分腿设计给宝宝更自然的活动空间，睡醒后也能轻松站立、迈步和活动，减少传统一体式睡袋带来的拖拽感。</p>
+                <div class="slide-points">
+                  <div class="slide-point">重点一：腿部分区更利落，站立时不容易绊脚。</div>
+                  <div class="slide-point">重点二：适合会站立、爱翻身、学步期宝宝。</div>
+                  <div class="slide-point">重点三：画面突出“活动自由感”，卖点最直观。</div>
+                </div>
+              </div>
+            </article>
+
+            <article class="slide">
+              <div class="slide-media warm">
+                <img src="./5.jpg" alt="整夜保暖卖点图">
+              </div>
+              <div class="slide-copy">
+                <span class="slide-index">02</span>
+                <div class="slide-tag">整夜保暖</div>
+                <h3>整夜包裹更安心，睡着不容易踢被</h3>
+                <p>睡袋保留了宝宝需要的包裹感，把保暖留在夜里，把活动自由留给醒来之后，让家长对夜间温度更放心。</p>
+                <div class="slide-points">
+                  <div class="slide-point">重点一：强调“睡得暖”，不是厚重压身感。</div>
+                  <div class="slide-point">重点二：适合空调房、室温稳定的居家睡眠场景。</div>
+                  <div class="slide-point">重点三：适合搭配“内搭穿好再入睡袋”的使用提醒。</div>
+                </div>
+              </div>
+            </article>
+
+            <article class="slide">
+              <div class="slide-media easy">
+                <img src="./1.05.jpg" alt="穿脱方便卖点图">
+              </div>
+              <div class="slide-copy">
+                <span class="slide-index">03</span>
+                <div class="slide-tag">穿脱方便</div>
+                <h3>穿脱更省心，夜间护理不手忙脚乱</h3>
+                <p>分腿结构加上前中开合设计，让抱起、放下、换穿和夜间护理都更顺手。比起完全裹住下摆的版型，日常节奏更轻松。</p>
+                <div class="slide-points">
+                  <div class="slide-point">重点一：减少大幅翻动宝宝的穿脱动作。</div>
+                  <div class="slide-point">重点二：起夜护理时更容易保持节奏和安抚感。</div>
+                  <div class="slide-point">重点三：这张图适合放细节标注或拉链说明。</div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="shell">
+        <div class="section-head">
+          <h2>页面重点继续收拢<br>让用户更快看懂产品</h2>
+          <p>下面这部分保留成简洁版优势说明，不再堆太多文字，方便你后面继续做成交导向的优化。</p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <strong>分腿轮廓清晰</strong>
+            <p>页面所有核心视觉都围绕“腿部分区”展开，避免用户看完还分不清和普通睡袋的差别。</p>
+          </article>
+          <article class="feature-card">
+            <strong>场景表达更明确</strong>
+            <p>卖点从“自由迈步、整夜保暖、穿脱方便”三个具体场景切入，更接近真实购买理由。</p>
+          </article>
+          <article class="feature-card">
+            <strong>轮播结构可复用</strong>
+            <p>这一版可以直接继续扩展成详情页模块、主图组或广告落地页，不需要重新拆逻辑。</p>
+          </article>
+          <article class="feature-card">
+            <strong>文案更适合转化</strong>
+            <p>先讲好处，再讲解释，信息顺序更符合用户快速浏览时的阅读习惯。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="story">
+      <div class="shell story-grid">
+        <article class="story-card image">
+          <img src="./5.jpg" alt="宝宝穿着印花分腿睡袋的展示图">
+        </article>
+        <article class="story-card copy">
+          <div>
+            <span class="eyebrow">上身展示</span>
+            <h2 style="margin-top:16px;">看上去软糯包裹<br>动起来依然利落</h2>
+          </div>
+          <p>如果后面你还要继续做电商详情页，这一块可以继续扩展成“面料说明、拉链细节、尺码建议、室温搭配建议”等模块。当前这一版先把信息梳理清楚，方便直接预览和继续迭代。</p>
+          <div class="info-box">
+            <strong>关于网络图片</strong>
+            <span>这次我先把页面结构和信息层级理顺了，轮播素材仍然优先用了你本地已有图片，避免外链图片不稳定或授权不明确的问题。</span>
+          </div>
+          <div class="info-box">
+            <strong>下一步最值得补的内容</strong>
+            <span>如果你后面补到更多角度的宝宝上身图，我可以直接把第 2、3 张轮播替换成更明确的不同场景图。</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="shell">
+        <article class="cta">
+          <div class="cta-grid">
+            <div>
+              <span class="eyebrow">当前版本</span>
+              <h2 style="margin-top:14px;">页面已经比上一版更清晰<br>重点也更集中</h2>
+              <p>现在首屏先讲产品价值，下面直接进入 3 张轮播图，再用简洁模块承接解释，整体浏览路径更顺。如果你愿意，我下一步可以继续把这页改成更像亚马逊主图组或更像品牌官网详情页的风格。</p>
+            </div>
+            <a class="btn btn-primary" href="#top">回到顶部</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell">文件已更新为单页 HTML，路径：`C:\Users\PatPat\Desktop\codex1\index.html`。</div>
+  </footer>
+</body>
+</html>
